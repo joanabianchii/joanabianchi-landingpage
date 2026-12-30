@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+html {
+	box-sizing: border-box;
+}
+
+*, *::before, *::after {
+	box-sizing: inherit;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    transition: 300ms;
+}
+
+body {
+    background: #FFC9EF;
+    background: linear-gradient(45deg, rgba(255, 201, 239, 1) 0%, rgba(230, 255, 197, 1) 100%);
+    padding-top: 4rem;
+}
+
+div {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    text-align: center;
+    color: black;
+}
+
+h2 {
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    text-align: center;
+    color: black; 
+}
+
+p {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    text-align: center;
+    color: black; 
+}
+
+p.caption{
+    font-weight: 400;
+    font-size: 0.875rem;
+    font-style: italic;
+}
+
+a {
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    font-size: 0.875rem;
+    text-align: right;
+    color: black;
+    width: 100%; /*para o alinhamento dos links funcionar, usar largura de 100% para evitar o hug automático*/
+    text-decoration:underline;
+}
+
+div#card {
+    background-color: white;
+    width: 680px;
+    border-radius: 24px 24px 0 0;
+    min-height: 100vh; /*garante que o fundo branco vá até a base da janela*/
+    box-shadow: 0 0 8px #65303040; /*40 é o código para 25%*/
+    padding: 2rem;
+    gap: 4.5rem;
+    margin:auto; 
+}
+
+img#foto_perfil {
+    width: 140px;
+    border-radius: 100%;
+}
+
+div#perfil, div#saiba_mais, div#botoes_saiba_mais, div#contato, div#botoes_contato{
+    gap: 1rem;
+}
+
+div#info{
+    gap: 0.5rem;
+}
+
+div#botoes_contato {
+    flex-direction: row;
+    justify-content: center;
+}
+
+div#botoes_saiba_mais {
+    max-width: 448px;
+}
+
+.fa-whatsapp, .fa-instagram {
+    font-size: 32px;
+}
+
+a.botao_primario {
+    font-weight: medium;
+    font-size: 1rem;
+    text-align: center;
+    color: black;
+    background-color: #FFC9EF;
+    height: 80px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+a.botao_secundario {
+    background-color: #E6FFC5;
+    color: #30820B;
+    width: 80px;
+    height: 80px;
+    border-radius: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+a:hover {
+    color:#30820B;
+}
+
+a.botao_primario:hover {
+    color: #EF56C2;
+    background-color: rgba(255, 201, 239, 0);
+    border: 1px solid #EF56C2;
+}
+
+a.botao_primario:hover {
+    transform: translateY(-5px);
+}
+
+a.botao_primario:active {
+    color: #30820B;
+    background-color: #E6FFC5;
+    border: rgba(230, 255, 197, 0);
+
+}
+
+a.botao_secundario:hover {
+    color: #EF56C2;
+    background-color: rgba(255, 201, 239, 0);
+    border: 1px solid #EF56C2;
+}
+
+a.botao_secundario:hover {
+    transform: translateY(-5px);
+}
+
+a.botao_secundario:active {
+    color:#EF56C2;
+    background-color: #FFC9EF;
+    border: rgba(255, 201, 239, 0)
+}
+
+body.tema_ingles {
+    background: #FFF8C9;
+    background: linear-gradient(45deg,rgba(255, 248, 201, 1) 0%, rgba(230, 255, 197, 1) 100%);
+}
+
+#card {
+opacity: 0; /* Configuração da opacidade ao carregar a página, igual ao início da animação */
+transform: translateY(100px); /* Configuração da posição ao carregar a página, igual ao início da animação */
+animation: aparecer 0.6s ease-out 500ms forwards; /* Configuração da animação: nome, duração, curva e tempo de espera */
+}
+
+@keyframes aparecer {
+from {
+    opacity: 0; /* Configuração da opacidade inicial */
+    transform: translateY(100px); /* Configuração da posição inicial */
+}
+to {
+    opacity: 1; /* Configuração da opacidade final */   
+    transform: translateY(0); /* Configuração da posição final */
+}
+}
+
+@media screen and (max-width: 680px) {
+    div#card {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    body {
+        padding: 1rem 1rem 0 1rem;
+    } 
+
+    div#botoes_saiba_mais {
+        max-width: none;
+    }
+}
